@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #0B0F0E;
+  --color-bg-secondary: #111816;
+  --color-bg-card: #131D1A;
+  --color-bg-card-hover: #172420;
+  --color-brand-green: #173F35;
+  --color-brand-green-light: #1E5044;
+  --color-brand-green-dark: #0D231E;
+  --color-accent-green: #22C55E;
+  --color-accent-green-hover: #16A34A;
+  --color-text-primary: #F5F7F5;
+  --color-text-secondary: #A3ADA7;
+  --color-text-muted: #6B7872;
+  --color-border-subtle: #1A2824;
+  --color-border-card: #20352F;
+  --color-border-highlight: #2A483F;
+
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #0B0F0E;
+  color: #F5F7F5;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: #0B0F0E;
+  color: #F5F7F5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0F0E;
+}
+::-webkit-scrollbar-thumb {
+  background: #1A2824;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #22C55E;
+}
+
+/* Selection */
+::selection {
+  background: #173F35;
+  color: #22C55E;
+}
