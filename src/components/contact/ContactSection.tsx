@@ -250,7 +250,7 @@ Message: ${formData.message}`;
             </div>
 
             {/* Config & Security Card */}
-            <div className="rounded-2xl bg-[#0e1614] border border-[#1a2c25] p-5 text-xs text-[#7d9388] space-y-2">
+            {/* <div className="rounded-2xl bg-[#0e1614] border border-[#1a2c25] p-5 text-xs text-[#7d9388] space-y-2">
               <div className="flex items-center gap-2 text-emerald-400 font-semibold">
                 <ShieldCheck className="w-4 h-4" />
                 <span>Configuration & Deployment Note</span>
@@ -259,7 +259,7 @@ Message: ${formData.message}`;
                 Placeholders are currently set for WhatsApp, Email, GitHub, and Facebook. You can easily customize them in{' '}
                 <code className="text-emerald-300 font-mono">src/config/siteConfig.ts</code>.
               </p>
-            </div>
+            </div> */} 
 
           </div>
 
