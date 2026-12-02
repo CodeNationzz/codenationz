@@ -106,11 +106,11 @@ export const HeroSection = () => {
                 </div>
 
                 {/* Helpful Swap Tooltip Note */}
-              {/*  <div className="absolute bottom-2 inset-x-2 bg-[#090f0d]/90 backdrop-blur-sm border border-[#1d3128] rounded-md px-2 py-1 text-center text-[10px] text-[#71887e]">
+               <div className="absolute bottom-2 inset-x-2 bg-[#090f0d]/90 backdrop-blur-sm border border-[#1d3128] rounded-md px-2 py-1 text-center text-[10px] text-[#71887e]">
                   <span>Photo placeholder • Easily replace with your portrait in </span>
                   <code classNaame="text-emeald-400  font-mono">siteCnfig.ts</code>
                 </div>
-              </div> */}
+              </div> 
 
               {/* Status pill under portrait */}
               <div className="mt-3 flex items-center justify-between text-xs text-[#899d93] px-1">
