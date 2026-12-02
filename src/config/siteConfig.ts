@@ -90,7 +90,7 @@ export const siteConfig = {
   },
 
   contactInfo: {
-    email: "codenationztech@gmaim.com", // Placeholder: update with your active email
+    email: "codenationztech@gmail.com", // Placeholder: update with your active email
     whatsapp: "+2348169889760",        // Placeholder: update with your WhatsApp number
     whatsappUrl: "https://wa.me/2348169889760?text=Hello%20CodeNationz,%20I%20would%20like%20to%20discuss%20a%20project",
     githubUrl: "https://github.com/codenationzz", // Placeholder: update with your GitHub profile
