@@ -110,7 +110,7 @@ export const HeroSection = () => {
                   <span>Photo placeholder • Easily replace with your portrait in </span>
                   <code classNaame="text-emeald-400  font-mono">siteCnfig.ts</code>
                 </div>
-              </div> */} 
+              </div> */}
 
               {/* Status pill under portrait */}
               <div className="mt-3 flex items-center justify-between text-xs text-[#899d93] px-1">
