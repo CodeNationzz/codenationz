@@ -58,7 +58,7 @@ export const HeroSection = () => {
 
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#14231e] hover:bg-[#1b2f28] text-[#F5F7F5] border border-[#233d32] fonxt-sm transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#14231e] hover:bg-[#1b2f28] text-[#F5F7F5] border border-[#233d32] font-semibold text-sm transition-all cursor-pointer"
               >
                 <span>Let&apos;s Work Together</span>
               </a>
@@ -81,41 +81,52 @@ export const HeroSection = () => {
           <div className="lg:col-span-5 flex flex-col items-center gap-6">
             
             {/* Professional Profile Image Placeholder Card */}
-            <div className="w-full max-w-md rounded-2xl bg-[#111917] border border-[#1d3129] p-4 shadot-semibold tew-xl relative overflow-hidden group">
+            <div className="w-full max-w-md rounded-2xl bg-[#111917] border border-[#1d3129] p-4 shadow-xl relative overflow-hidden group">
               <div className="flex items-center justify-between mb-3 text-xs">
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-                  <span className="font-mono text-emeraPHP •0 text-[11px] font-semibold">CODENATIONZ ARCHITECT</span>
+                  <span className="font-mono text-emerald-300 text-[11px] font-semibold">CODENATIONZ ARCHITECT</span>
                 </div>
                 <span className="text-[10px] text-[#697d74] font-mono">ID: CNZ-DEV</span>
               </div>
 
               {/* Profile Avatar / Photo Container */}
               <div className="relative aspect-video sm:aspect-[16/10] rounded-xl bg-gradient-to-b from-[#173F35]/50 to-[#0c1412] border border-[#20362e] flex flex-col items-center justify-center overflow-hidden">
-                <div className="absolute inset-0 bg-[radial-gradient(#22C55E_0.75px,transparent_0.75px)] [background-size:16px_16px] opacity-20 pointer-events-none" />
-                
-                {/* Developer Avatar Silhouette & Brand Monogram */}
-               <div className="relative z-10 flex flex-col items-center text-center p-4">
-                  <div className="w-20 h-20 rounded-2xl bg-gradient-to-tr from-[#173F35] to-[#24584a] border-2 border-emerald-500/50 flex items-center justify-center text-emerald-300 font-extrabold text-2xl shadow-xl shadow-emerald-950/60 mb-2">
-                    CN
-                  </div>                  <h3 className="text-base font-bold text-[#F5F7F5]">CodeNationz Enterprise</h3>
-                  <p className="text-xs font-mono text-emerald-400">Full-Stack Web Developer & Founder</p>
-                  <p className="text-[11px] text-[#8fa298] mt-1 max-w-xs">
-                    PHP • MySQL • JavaScript • Responsive Web Architecture
-                  </p>
-                </div> 
+                {siteConfig.brand.profileImage ? (
+                  <img
+                    src={siteConfig.brand.profileImage}
+                    alt={`${siteConfig.brand.name} — ${siteConfig.brand.title}`}
+                    className="w-full h-full object-cover object-center"
+                  />
+                ) : (
+                  <>
+                    <div className="absolute inset-0 bg-[radial-gradient(#22C55E_0.75px,transparent_0.75px)] [background-size:16px_16px] opacity-20 pointer-events-none" />
+                    
+                    {/* Developer Avatar Silhouette & Brand Monogram */}
+                    <div className="relative z-10 flex flex-col items-center text-center p-4">
+                      <div className="w-20 h-20 rounded-2xl bg-gradient-to-tr from-[#173F35] to-[#24584a] border-2 border-emerald-500/50 flex items-center justify-center text-emerald-300 font-extrabold text-2xl shadow-xl shadow-emerald-950/60 mb-2">
+                        CN
+                      </div>
+                      <h3 className="text-base font-bold text-[#F5F7F5]">CodeNationz Enterprise</h3>
+                      <p className="text-xs font-mono text-emerald-400">Full-Stack Web Developer & Founder</p>
+                      <p className="text-[11px] text-[#8fa298] mt-1 max-w-xs">
+                        PHP • MySQL • JavaScript • Responsive Web Architecture
+                      </p>
+                    </div>
 
-                {/* Helpful Swap Tooltip Note */}
-              {
-                <div className="absolute bottom-2 inset-x-2 bg-[#090f0d]/90 backdrop-blur-sm border border-[#1d3128] rounded-md px-2 py-1 text-center text-[10px] text-[#71887e]">
-                  <span>Photo placeholder • Easily replace with your • JavaScript •</span>
-                  <code classNaame="text-emeald-400  font-mono">siteCnfig.ts</code>
-                </div>
-              </div> 
+                    {/* Helpful Swap Tooltip Note */}
+                    <div className="absolute bottom-2 inset-x-2 bg-[#090f0d]/90 backdrop-blur-sm border border-[#1d3128] rounded-md px-2 py-1 text-center text-[10px] text-[#71887e]">
+                      <span>Photo placeholder • Easily replace with your portrait in </span>
+                      <code className="text-emerald-400 font-mono">siteConfig.ts</code>
+                    </div>
+                  </>
+                )}
+              </div>
 
               {/* Status pill under portrait */}
               <div className="mt-3 flex items-center justify-between text-xs text-[#899d93] px-1">
-                <span className="flex items-center placeholder •               <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+                <span className="flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
                   <span>Practical Web Solutions</span>
                 </span>
                 <span className="font-mono text-emerald-400 text-[11px]">Nigeria</span>
@@ -135,9 +146,9 @@ export const HeroSection = () => {
           <a href="#about" aria-label="Scroll to About Me section" className="flex flex-col items-center gap-1 cursor-pointer">
             <span className="text-[11px] font-mono uppercase tracking-widest">Scroll to explore</span>
             <ArrowDown className="w-4 h-4 animate-bounce" />
-pan>P     </aceholder • Eaiv>
+          </a>
+        </div>
       </div>
     </section>
   );
 };
-replace with your

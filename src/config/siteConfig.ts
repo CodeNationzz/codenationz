@@ -59,6 +59,7 @@ export const siteConfig = {
     heroSupportingText:
       "I design and develop modern websites and web applications that combine thoughtful design, powerful functionality, and reliable performance to help businesses thrive online.",
     status: "Available for Projects & Collaborations",
+    profileImage: "/portrait.jpeg",
   },
 
   about: {
@@ -90,11 +91,12 @@ export const siteConfig = {
   },
 
   contactInfo: {
-    email: "codenationztech@gmail.com", // Placeholder: update with your active email
-    whatsapp: "+2348169889760",        // Placeholder: update with your WhatsApp number
+    email: "codenationztech@gmail.com",
+    formEndpoint: "https://formspree.io/f/mljnrdvl", // Optional: paste a Formspree, Web3Forms, or PHP endpoint URL to deliver directly without opening an email client
+    whatsapp: "+2348169889760",
     whatsappUrl: "https://wa.me/2348169889760?text=Hello%20CodeNationz,%20I%20would%20like%20to%20discuss%20a%20project",
-    githubUrl: "https://github.com/codenationzz", // Placeholder: update with your GitHub profile
-    facebookUrl: "https://facebook.com/codenationz", // Placeholder: update with your Facebook page
+    githubUrl: "https://github.com/codenationzz",
+    facebookUrl: "https://facebook.com/codenationz",
     location: "Nigeria",
   },
 

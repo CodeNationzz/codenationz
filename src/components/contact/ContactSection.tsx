@@ -17,8 +17,9 @@ export const ContactSection = () => {
   });
 
   const [errors, setErrors] = useState<FormErrors>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submittedData, setSubmittedData] = useState<{ refId: string; date: string } | null>(null);
+  const [submittedData, setSubmittedData] = useState<{ refId: string; date: string; deliveredViaBackend: boolean } | null>(null);
   const [copiedSummary, setCopiedSummary] = useState(false);
 
   const projectTypes = [
@@ -70,48 +71,82 @@ export const ContactSection = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const buildMailtoUrl = (refId: string) => {
+    const subject = encodeURIComponent(`[${refId}] Project Inquiry: ${formData.projectType}`);
+    const body = encodeURIComponent(
+      `Reference: ${refId}\nName: ${formData.name}\nEmail: ${formData.email}\nProject Type: ${formData.projectType}\nBudget: ${formData.budget}\n\nMessage:\n${formData.message}`
+    );
+    return `mailto:${siteConfig.contactInfo.email}?subject=${subject}&body=${body}`;
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    setSubmitError(null);
 
     if (!validate()) {
       return;
     }
 
     setIsSubmitting(true);
+    const refId = 'CNZ-' + Math.floor(100000 + Math.random() * 900000);
+    const endpoint = siteConfig.contactInfo.formEndpoint?.trim();
 
-    setTimeout(() => {
-      const refId = 'CNZ-' + Math.floor(100000 + Math.random() * 900000);
-      const submissionRecord = {
-        refId,
-        date: new Date().toISOString(),
-        ...formData
-      };
-
+    if (endpoint) {
       try {
-        const existing = JSON.parse(localStorage.getItem('codenationz_inquiries') || '[]');
-        existing.push(submissionRecord);
-        localStorage.setItem('codenationz_inquiries', JSON.stringify(existing));
-      } catch (err) {
-        console.error('Storage error', err);
-      }
-
-      setIsSubmitting(false);
-      setSubmittedData({
-        refId,
-        date: new Date().toLocaleString()
-      });
-
-      try {
-        confetti({
-          particleCount: 80,
-          spread: 70,
-          origin: { y: 0.6 },
-          colors: ['#22C55E', '#173F35', '#A3ADA7']
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            refId,
+            name: formData.name,
+            email: formData.email,
+            projectType: formData.projectType,
+            budget: formData.budget,
+            message: formData.message,
+          }),
         });
+
+        if (!res.ok) {
+          throw new Error(`Server responded with ${res.status}`);
+        }
+
+        setIsSubmitting(false);
+        setSubmittedData({
+          refId,
+          date: new Date().toLocaleString(),
+          deliveredViaBackend: true,
+        });
+
+        try {
+          confetti({
+            particleCount: 80,
+            spread: 70,
+            origin: { y: 0.6 },
+            colors: ['#22C55E', '#173F35', '#A3ADA7'],
+          });
+        } catch {
+          // Fallback gracefully
+        }
       } catch {
-        // Fallback gracefully
+        setIsSubmitting(false);
+        setSubmitError(
+          'Could not deliver via the configured form endpoint. Please send directly via Email or WhatsApp below.'
+        );
       }
-    }, 900);
+      return;
+    }
+
+    // No backend endpoint configured: open user's email client and show honest send options
+    window.location.href = buildMailtoUrl(refId);
+    setIsSubmitting(false);
+    setSubmittedData({
+      refId,
+      date: new Date().toLocaleString(),
+      deliveredViaBackend: false,
+    });
   };
 
   const handleCopySummary = () => {
@@ -275,9 +310,21 @@ Message: ${formData.message}`;
                   </div>
 
                   <div className="space-y-2">
-                    <h3 className="text-2xl font-bold text-[#F5F7F5]">Inquiry Received Successfully!</h3>
+                    <h3 className="text-2xl font-bold text-[#F5F7F5]">
+                      {submittedData.deliveredViaBackend
+                        ? 'Inquiry Delivered Successfully!'
+                        : 'Ready to Send Your Inquiry'}
+                    </h3>
                     <p className="text-xs sm:text-sm text-[#A3ADA7] max-w-md mx-auto">
-                      Thank you, <strong className="text-emerald-300">{formData.name}</strong>. Your message has been logged securely with CodeNationz Enterprise.
+                      {submittedData.deliveredViaBackend ? (
+                        <>
+                          Thank you, <strong className="text-emerald-300">{formData.name}</strong>. Your message has been delivered to CodeNationz Enterprise.
+                        </>
+                      ) : (
+                        <>
+                          Your email app should open with this inquiry pre-filled. If it didn&apos;t open, click <strong className="text-emerald-300">Send via Email</strong> or <strong className="text-emerald-300">Send via WhatsApp</strong> below to deliver it.
+                        </>
+                      )}
                     </p>
                   </div>
 
@@ -296,6 +343,16 @@ Message: ${formData.message}`;
                   </div>
 
                   <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    {!submittedData.deliveredViaBackend && (
+                      <a
+                        href={buildMailtoUrl(submittedData.refId)}
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#173F35] hover:bg-[#1E5044] text-emerald-300 text-xs font-semibold transition-colors cursor-pointer"
+                      >
+                        <Mail className="w-4 h-4" />
+                        <span>Send via Email</span>
+                      </a>
+                    )}
+
                     <button
                       onClick={handleCopySummary}
                       className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#173F35] hover:bg-[#1E5044] text-emerald-300 text-xs font-semibold transition-colors cursor-pointer"
@@ -463,6 +520,14 @@ Message: ${formData.message}`;
                       </p>
                     )}
                   </div>
+
+                  {/* Submit Error */}
+                  {submitError && (
+                    <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-300 flex items-center gap-2">
+                      <AlertTriangle className="w-4 h-4 shrink-0 text-red-400" />
+                      <span>{submitError}</span>
+                    </div>
+                  )}
 
                   {/* Submit Button */}
                   <div className="pt-2">
